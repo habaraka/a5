@@ -1,0 +1,156 @@
+
+ion-toolbar {
+    --background: #f4f6fa;
+    --color: #153c65;
+}
+
+ion-title {
+    font-size: 21px;
+    font-weight: 750;
+}
+
+ion-content {
+    --background: #f4f6fa;
+    --color: #172b43;
+}
+
+.home-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.welcome-section {
+    margin-bottom: 24px;
+
+    h1 {
+        font-size: 28px;
+        font-weight: 750;
+        color: #172b43;
+        margin: 0 0 8px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #758091;
+        margin: 0;
+    }
+}
+
+.total-card {
+    margin: 0 0 28px;
+    border-radius: 22px;
+    background: #153c65;
+    color: white;
+    box-shadow: 0 6px 18px rgba(21, 60, 101, 0.15);
+
+    ion-card-content {
+        padding: 24px;
+    }
+}
+
+.total-label {
+    font-size: 14px;
+    color: #dce6f2;
+}
+
+.total-points {
+    font-size: 42px;
+    font-weight: 750;
+    margin: 10px 0;
+
+    span {
+        color: #ffd36a;
+        font-size: 20px;
+        font-weight: 600;
+    }
+}
+
+.total-description {
+    color: #dce6f2;
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #172b43;
+    margin-bottom: 16px;
+}
+
+.restaurant-card {
+    background: white;
+    border-radius: 18px;
+    margin: 0 0 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+    ion-card-content {
+        padding: 16px;
+    }
+}
+
+.restaurant-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.restaurant-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.restaurant-info {
+    flex: 1;
+    min-width: 0;
+
+    h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #172b43;
+        margin: 0 0 4px;
+    }
+
+    p {
+        font-size: 12px;
+        color: #758091;
+        margin: 0;
+    }
+}
+
+.restaurant-points {
+    color: #153c65;
+    font-size: 21px;
+    font-weight: 750;
+    white-space: nowrap;
+
+    span {
+        font-size: 12px;
+        font-weight: 500;
+    }
+}
+
+ion-progress-bar {
+    height: 7px;
+    border-radius: 10px;
+    overflow: hidden;
+    --background: #e9edf2;
+    --progress-background: #153c65;
+}
+
+.reward-progress {
+    font-size: 12px;
+    color: #758091;
+    margin-top: 10px;
+}
+
+.reward-available {
+    font-size: 12px;
+    font-weight: 600;
+    color: #32834b;
+    margin-top: 10px;
+}

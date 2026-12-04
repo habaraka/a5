@@ -1,0 +1,14 @@
+:host {
+    display: block;
+}
+
+ion-toolbar {
+    --background: #f3f5f8;
+    --color: #173b61;
+    --min-height: 56px;
+}
+
+ion-title {
+    font-size: 22px;
+    font-weight: 800;
+}

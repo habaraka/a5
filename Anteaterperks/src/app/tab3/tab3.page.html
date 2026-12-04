@@ -1,0 +1,459 @@
+<app-header></app-header>
+
+<ion-content>
+
+    <div class="rewards-container">
+
+        <div class="welcome-section">
+            <h1>Rewards</h1>
+            <p>Make your points count.</p>
+        </div>
+
+        @if (loading) {
+
+            <p>Loading rewards...</p>
+
+        } @else {
+
+            <ion-segment
+                [(ngModel)]="activeSection"
+                (ionChange)="clearMessages()">
+
+                <ion-segment-button value="browse">
+                    <ion-label>Browse rewards</ion-label>
+                </ion-segment-button>
+
+                <ion-segment-button value="history">
+                    <ion-label>My rewards</ion-label>
+                </ion-segment-button>
+
+            </ion-segment>
+
+            @if (activeSection === 'browse') {
+
+                <ion-card class="form-card">
+
+                    <ion-card-content>
+
+                        <h2>Select a restaurant</h2>
+
+                        <ion-select
+                            [(ngModel)]="selectedRestaurantId"
+                            interface="popover"
+                            aria-label="Select a restaurant"
+                            [disabled]="redeeming"
+                            (ionChange)="clearMessages()">
+
+                            @for (restaurant of restaurants;
+                                  track restaurant.id) {
+
+                                <ion-select-option
+                                    [value]="restaurant.id">
+
+                                    {{ restaurant.name }}
+
+                                </ion-select-option>
+
+                            }
+
+                        </ion-select>
+
+                    </ion-card-content>
+
+                </ion-card>
+
+                <ion-card class="balance-card">
+
+                    <ion-card-content>
+
+                        <p>Available points</p>
+
+                        <div class="balance-points">
+                            {{ getAvailablePoints() }}
+                            <span>pts</span>
+                        </div>
+
+                        <p>
+                            {{ getSelectedRestaurant()?.name }}
+                        </p>
+
+                    </ion-card-content>
+
+                </ion-card>
+
+                @if (successMessage) {
+
+                    <div class="success-message" role="status">
+                        {{ successMessage }}
+                    </div>
+
+                }
+
+                <h2 class="section-title">Available rewards</h2>
+
+                @for (reward of getAvailableRewards();
+                      track reward.id) {
+
+                    <ion-card class="reward-card">
+
+                        <ion-card-content>
+
+                            <div class="reward-header">
+
+                                <div class="reward-info">
+
+                                    <h3>{{ reward.name }}</h3>
+
+                                    <p>{{ reward.description }}</p>
+
+                                </div>
+
+                                <div class="reward-cost">
+
+                                    {{ reward.rewardpoints }}
+                                    <span>pts</span>
+
+                                </div>
+
+                            </div>
+
+                            <ion-progress-bar
+                                [value]="getRewardProgress(reward)">
+                            </ion-progress-bar>
+
+                            <div class="reward-footer">
+
+                                @if (canRedeem(reward)) {
+
+                                    <p class="eligible">
+                                        Ready to redeem!
+                                    </p>
+
+                                } @else {
+
+                                    <p>
+                                        {{ getPointsRemaining(reward) }}
+                                        more points needed
+                                    </p>
+
+                                }
+
+                                <ion-button
+                                    size="small"
+                                    [disabled]="!canRedeem(reward)
+                                                || redeeming"
+                                    (click)="redeem(reward)">
+
+                                    Redeem
+
+                                </ion-button>
+
+                            </div>
+
+                        </ion-card-content>
+
+                    </ion-card>
+
+                } @empty {
+
+                    <div class="empty-state">
+                        No rewards available.
+                    </div>
+
+                }
+
+            } @else {
+
+                <h2 class="section-title">My redeemed rewards</h2>
+
+                @for (redemption of redeemedRewards;
+                      track redemption.id) {
+
+                    <ion-card class="reward-card">
+
+                        <ion-card-content>
+
+                            <div class="history-header">
+
+                                <img
+                                    [src]="getRestaurantLogo(
+                                        redemption.restaurantId)"
+                                    [alt]="getRestaurantName(
+                                        redemption.restaurantId)"
+                                />
+
+                                <div class="history-info">
+
+                                    <h3>
+                                        {{ getRewardName(redemption) }}
+                                    </h3>
+
+                                    <p>
+                                        {{ getRestaurantName(
+                                            redemption.restaurantId) }}
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    class="reward-status"
+                                    [class.used]="redemption.used">
+
+                                    {{ redemption.used
+                                        ? 'Used' : 'Available' }}
+
+                                </span>
+
+                            </div>
+
+                            <div class="history-footer">
+
+                                <p>
+                                    {{ redemption.pointsSpent }}
+                                    points redeemed
+                                </p>
+
+                                <p>
+                                    {{ redemption.redeemedDate
+                                        | date:'MMM d, y' }}
+                                </p>
+
+                            </div>
+
+                            <ion-button
+                                class="view-voucher-button"
+                                expand="block"
+                                fill="outline"
+                                (click)="openVoucher(redemption)">
+
+                                View voucher
+
+                            </ion-button>
+
+                        </ion-card-content>
+
+                    </ion-card>
+
+                } @empty {
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon"></div>
+
+                        <h3>No redeemed rewards yet</h3>
+
+                        <p>
+                            Your redeemed rewards will appear here.
+                        </p>
+
+                    </div>
+
+                }
+
+            }
+
+        }
+
+        @if (errorMessage) {
+
+            <div class="error-message" role="alert">
+                {{ errorMessage }}
+            </div>
+
+        }
+
+    </div>
+
+</ion-content>
+
+<!-- Reward voucher modal -->
+
+<ion-modal
+    [isOpen]="voucherOpen"
+    [canDismiss]="!usingReward"
+    (didDismiss)="onVoucherDismiss()">
+
+    <ng-template>
+
+        <ion-header class="ion-no-border">
+
+            <ion-toolbar>
+
+                <ion-title>Reward voucher</ion-title>
+
+                <ion-buttons slot="end">
+
+                    <ion-button
+                        fill="clear"
+                        [disabled]="usingReward"
+                        (click)="closeVoucher()">
+
+                        Close
+
+                    </ion-button>
+
+                </ion-buttons>
+
+            </ion-toolbar>
+
+        </ion-header>
+
+        <ion-content>
+
+            @if (selectedRedemption; as voucher) {
+
+                <div class="voucher-container">
+
+                    <div class="voucher-card">
+
+                        <img
+                            class="voucher-logo"
+                            [src]="getRestaurantLogo(
+                                voucher.restaurantId)"
+                            [alt]="getRestaurantName(
+                                voucher.restaurantId)"
+                        />
+
+                        <div
+                            class="voucher-status"
+                            [class.used]="voucher.used">
+
+                            {{ voucher.used
+                                ? 'Already used'
+                                : 'Successfully redeemed' }}
+
+                        </div>
+
+                        <h1>{{ getRewardName(voucher) }}</h1>
+
+                        <p class="voucher-restaurant">
+
+                            {{ getRestaurantName(
+                                voucher.restaurantId) }}
+
+                        </p>
+
+                        <div class="voucher-divider"></div>
+
+                        <div class="voucher-points">
+
+                            {{ voucher.pointsSpent }}
+                            <span>pts</span>
+
+                        </div>
+
+                        <p class="voucher-date">
+
+                            Redeemed on
+                            {{ voucher.redeemedDate
+                                | date:'MMMM d, y' }}
+
+                        </p>
+
+                        <div class="voucher-divider"></div>
+
+                        @if (voucher.used) {
+
+                            <div class="used-message">
+
+                                <h3>Reward used</h3>
+
+                                <p>
+                                    This reward has already
+                                    been used.
+                                </p>
+
+                                <p>
+                                    {{ voucher.usedDate
+                                        | date:'MMM d, y, h:mm a' }}
+                                </p>
+
+                            </div>
+
+                        } @else {
+
+                            <p class="voucher-instructions">
+
+                                Simulate presenting this voucher
+                                when visiting the restaurant.
+
+                            </p>
+
+                        }
+
+                        <div class="demo-notice">
+
+                            Demonstration voucher only.
+                            Not valid at actual restaurants.
+
+                        </div>
+
+                        @if (voucherError) {
+
+                            <div class="error-message">
+                                {{ voucherError }}
+                            </div>
+
+                        }
+
+                        @if (!voucher.used) {
+
+                            @if (confirmingUse) {
+
+                                <div class="confirmation-box">
+
+                                    <h3>Use this reward?</h3>
+
+                                    <p>
+                                        This action cannot
+                                        be undone.
+                                    </p>
+
+                                    <ion-button
+                                        expand="block"
+                                        [disabled]="usingReward"
+                                        (click)="confirmUseReward()">
+
+                                        {{ usingReward
+                                            ? 'Processing...'
+                                            : 'Confirm use' }}
+
+                                    </ion-button>
+
+                                    <ion-button
+                                        expand="block"
+                                        fill="outline"
+                                        [disabled]="usingReward"
+                                        (click)="cancelUseReward()">
+
+                                        Cancel
+
+                                    </ion-button>
+
+                                </div>
+
+                            } @else {
+
+                                <ion-button
+                                    expand="block"
+                                    (click)="requestUseReward()">
+
+                                    Use reward
+
+                                </ion-button>
+
+                            }
+
+                        }
+
+                    </div>
+
+                </div>
+
+            }
+
+        </ion-content>
+
+    </ng-template>
+
+</ion-modal>

@@ -1,0 +1,457 @@
+
+ion-toolbar {
+    --background: #f4f6fa;
+    --color: #153c65;
+}
+
+ion-title {
+    font-size: 21px;
+    font-weight: 750;
+}
+
+ion-content {
+    --background: #f4f6fa;
+    --color: #172b43;
+}
+
+.rewards-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.welcome-section {
+    margin-bottom: 24px;
+
+    h1 {
+        font-size: 28px;
+        font-weight: 750;
+        color: #172b43;
+        margin: 0 0 8px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #758091;
+        margin: 0;
+    }
+}
+
+ion-segment {
+    margin-bottom: 20px;
+    background: #e9edf2;
+    border-radius: 12px;
+    padding: 4px;
+}
+
+ion-segment-button {
+    --color: #758091;
+    --color-checked: #153c65;
+    --indicator-color: white;
+    --indicator-box-shadow: none;
+    --border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: none;
+    min-height: 42px;
+}
+
+.form-card,
+.reward-card {
+    background: white;
+    border-radius: 18px;
+    margin: 0 0 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+    ion-card-content {
+        padding: 20px;
+    }
+}
+
+.form-card {
+    h2 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #172b43;
+        margin: 0 0 12px;
+    }
+}
+
+ion-select {
+    --padding-start: 14px;
+    --padding-end: 14px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+
+    color: #172b43;
+    font-weight: 600;
+    border: 1px solid #e9edf2;
+    border-radius: 12px;
+}
+
+.balance-card {
+    margin: 0 0 24px;
+    background: #153c65;
+    border-radius: 22px;
+    color: white;
+    box-shadow: 0 6px 18px rgba(21, 60, 101, 0.15);
+
+    ion-card-content {
+        padding: 24px;
+    }
+
+    p {
+        color: #dce6f2;
+        font-size: 14px;
+    }
+}
+
+.balance-points {
+    font-size: 42px;
+    font-weight: 750;
+    margin: 12px 0;
+
+    span {
+        color: #ffd36a;
+        font-size: 20px;
+    }
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 750;
+    color: #172b43;
+    margin: 24px 0 16px;
+}
+
+.reward-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.reward-info {
+    flex: 1;
+
+    h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #172b43;
+        margin: 0 0 6px;
+    }
+
+    p {
+        font-size: 13px;
+        color: #758091;
+    }
+}
+
+.reward-cost {
+    color: #153c65;
+    font-size: 20px;
+    font-weight: 750;
+    white-space: nowrap;
+
+    span {
+        font-size: 12px;
+    }
+}
+
+ion-progress-bar {
+    --background: #e9edf2;
+    --progress-background: #153c65;
+
+    height: 7px;
+    border-radius: 10px;
+}
+
+.reward-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+
+    p {
+        font-size: 12px;
+        color: #758091;
+    }
+
+    .eligible {
+        color: #32834b;
+        font-weight: 600;
+    }
+}
+
+ion-button {
+    --background: #153c65;
+    --color: white;
+    --border-radius: 10px;
+    --box-shadow: none;
+
+    font-weight: 600;
+    text-transform: none;
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+}
+
+.history-info {
+    flex: 1;
+
+    h3 {
+        color: #172b43;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    p {
+        color: #758091;
+        font-size: 13px;
+    }
+}
+
+.reward-status {
+    background: #e8f5eb;
+    color: #32834b;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 6px 10px;
+}
+
+.reward-status.used {
+    background: #e9edf2;
+    color: #758091;
+}
+
+.history-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e9edf2;
+
+    p {
+        color: #758091;
+        font-size: 12px;
+    }
+}
+
+.empty-state {
+    background: white;
+    border-radius: 18px;
+    padding: 40px 20px;
+    text-align: center;
+
+    h3 {
+        color: #172b43;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    p {
+        color: #758091;
+        font-size: 13px;
+    }
+}
+
+.empty-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.success-message {
+    background: #e8f5eb;
+    color: #32834b;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.error-message {
+    background: #fceaea;
+    color: #b3261e;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+.view-voucher-button {
+    --background: transparent;
+    --color: #153c65;
+    --border-color: #153c65;
+    --border-width: 1px;
+
+    margin-top: 16px;
+}
+
+ion-modal {
+    --width: 420px;
+    --max-width: 94%;
+    --height: 720px;
+    --max-height: 90%;
+    --border-radius: 24px;
+    --backdrop-opacity: 0.45;
+}
+
+ion-modal ion-buttons ion-button {
+    --background: transparent;
+    --color: #153c65;
+}
+
+.voucher-container {
+    padding: 20px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.voucher-card {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+
+    h1 {
+        color: #153c65;
+        font-size: 28px;
+        font-weight: 750;
+        margin: 16px 0 8px;
+    }
+
+    ion-button {
+        margin-top: 12px;
+        min-height: 46px;
+    }
+
+    ion-button[fill="outline"] {
+        --background: transparent;
+        --color: #153c65;
+        --border-color: #153c65;
+    }
+}
+
+.voucher-logo {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.voucher-status {
+    display: inline-block;
+    background: #e8f5eb;
+    color: #32834b;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.voucher-status.used {
+    background: #e9edf2;
+    color: #758091;
+}
+
+.voucher-restaurant {
+    font-size: 15px;
+    color: #758091;
+}
+
+.voucher-divider {
+    border-top: 2px dashed #e9edf2;
+    margin: 24px 0;
+}
+
+.voucher-points {
+    font-size: 36px;
+    font-weight: 750;
+    color: #153c65;
+
+    span {
+        font-size: 18px;
+    }
+}
+
+.voucher-date {
+    font-size: 13px;
+    color: #758091;
+    margin-top: 10px;
+}
+
+.voucher-instructions {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #758091;
+}
+
+.demo-notice {
+    background: #f4f6fa;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 20px 0;
+    font-size: 12px;
+    color: #758091;
+    line-height: 1.5;
+}
+
+.confirmation-box {
+    background: #f4f6fa;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 16px;
+
+    h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #172b43;
+        margin: 0 0 8px;
+    }
+
+    p {
+        font-size: 13px;
+        color: #758091;
+        margin-bottom: 16px;
+    }
+}
+
+.used-message {
+    background: #e8f5eb;
+    color: #32834b;
+    padding: 18px;
+    border-radius: 14px;
+
+    h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+}

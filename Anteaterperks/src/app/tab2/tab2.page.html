@@ -1,0 +1,143 @@
+
+<app-header></app-header>
+
+<ion-content>
+
+    <div class="log-container">
+
+        <div class="welcome-section">
+            <h1>Log points</h1>
+            <p>Turn your purchases into rewards.</p>
+        </div>
+
+        @if (loading) {
+
+            <p>Loading restaurants...</p>
+
+        } @else {
+
+            <ion-card class="form-card">
+
+                <ion-card-content>
+
+                    <h2>Select a restaurant</h2>
+
+                    <ion-radio-group
+                        [(ngModel)]="selectedRestaurantId"
+                        (ionChange)="clearMessages()">
+
+                        @for (restaurant of restaurants; track restaurant.id) {
+
+                            <div class="restaurant-option"
+                                [class.selected]="selectedRestaurantId === restaurant.id">
+
+                                <ion-radio
+                                    [value]="restaurant.id"
+                                    [disabled]="saving"
+                                    labelPlacement="end">
+
+                                    <div class="restaurant-details">
+
+                                        <img
+                                            [src]="restaurant.logo"
+                                            [alt]="restaurant.name"
+                                        />
+
+                                        <div>
+                                            <h3>{{ restaurant.name }}</h3>
+                                            <p>
+                                                {{ restaurant.pointsPerDollar }}
+                                                points per dollar
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                </ion-radio>
+
+                            </div>
+
+                        }
+
+                    </ion-radio-group>
+
+                </ion-card-content>
+
+            </ion-card>
+
+            <ion-card class="form-card">
+
+                <ion-card-content>
+
+                    <h2>Purchase amount</h2>
+
+                    <div class="amount-input">
+
+                        <span>$</span>
+
+                        <ion-input
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                            aria-label="Purchase amount"
+                            [(ngModel)]="purchaseAmount"
+                            [disabled]="saving"
+                            (ionInput)="clearMessages()">
+                        </ion-input>
+
+                    </div>
+
+                </ion-card-content>
+
+            </ion-card>
+
+            <ion-card class="preview-card">
+
+                <ion-card-content>
+
+                    <p class="preview-label">
+                        You will earn
+                    </p>
+
+                    <div class="preview-points">
+                        {{ calculatePoints() }}
+                        <span>pts</span>
+                    </div>
+
+                    <p class="preview-description">
+                        {{ getPointsPerDollar() }}
+                        points per dollar spent
+                    </p>
+
+                </ion-card-content>
+
+            </ion-card>
+
+            <ion-button
+                class="save-button"
+                expand="block"
+                [disabled]="!isValidPurchase() || saving"
+                (click)="savePurchase()">
+
+                {{ saving ? 'Saving...' : 'Save purchase' }}
+
+            </ion-button>
+
+            @if (successMessage) {
+                <div class="success-message" role="status">
+                    {{ successMessage }}
+                </div>
+            }
+
+        }
+
+        @if (errorMessage) {
+            <div class="error-message" role="alert">
+                {{ errorMessage }}
+            </div>
+        }
+
+    </div>
+
+</ion-content>

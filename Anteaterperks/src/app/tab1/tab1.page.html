@@ -1,0 +1,111 @@
+
+<app-header></app-header>
+
+<ion-content>
+
+    <div class="home-container">
+
+        <div class="welcome-section">
+            <h1>Welcome back!</h1>
+            <p>Good food. Great rewards.</p>
+        </div>
+
+        @if (loading) {
+
+            <p>Loading your points...</p>
+
+        } @else if (errorMessage) {
+
+            <p>{{ errorMessage }}</p>
+
+        } @else {
+
+            <ion-card class="total-card">
+                <ion-card-content>
+
+                    <p class="total-label">
+                        Total available points
+                    </p>
+
+                    <div class="total-points">
+                        {{ totalPoints | number:'1.0-0' }}
+                        <span>pts</span>
+                    </div>
+
+                    <p class="total-description">
+                        Across {{ restaurants.length }} restaurants
+                    </p>
+
+                </ion-card-content>
+            </ion-card>
+
+            <h2 class="section-title">
+                Your restaurants
+            </h2>
+
+            @for (restaurant of restaurants; track restaurant.id) {
+
+                <ion-card class="restaurant-card">
+
+                    <ion-card-content>
+
+                        <div class="restaurant-header">
+
+                            <img
+                                class="restaurant-logo"
+                                [src]="restaurant.logo"
+                                [alt]="restaurant.name"
+                            />
+
+                            <div class="restaurant-info">
+                                <h3>{{ restaurant.name }}</h3>
+                                <p>Available points</p>
+                            </div>
+
+                            <div class="restaurant-points">
+                                {{ getRestaurantPoints(restaurant.id) }}
+                                <span>pts</span>
+                            </div>
+
+                        </div>
+
+                        @if (restaurant.rewards.length > 0) {
+
+                            <ion-progress-bar
+                                [value]="getRewardProgress(restaurant)">
+                            </ion-progress-bar>
+
+                            @if (getPointsRemaining(restaurant) === 0) {
+
+                                <p class="reward-available">
+                                    Reward available!
+                                </p>
+
+                            } @else {
+
+                                <p class="reward-progress">
+                                    {{ getPointsRemaining(restaurant) }}
+                                    points until a reward
+                                </p>
+
+                            }
+
+                        } @else {
+
+                            <p class="reward-progress">
+                                No rewards available
+                            </p>
+
+                        }
+
+                    </ion-card-content>
+
+                </ion-card>
+
+            }
+
+        }
+
+    </div>
+
+</ion-content>
